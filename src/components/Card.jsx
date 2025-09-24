@@ -1,28 +1,28 @@
 const Card = ({ issue, data, setData }) => {
-  console.log(issue.ticketId);
+  // console.log(issue.ticketId);
 
   const handleClick = () => {
-    console.log("Card clicked");
 
-    const currentData = data.find((elem) => elem.ticketId == issue.ticketId);
+    const currentData = data.find((elem) => {
+      return elem.ticketId == issue.ticketId;
+    });
 
+    console.log(currentData);
     if (currentData.status == "Pending") {
       currentData.status = "Submitted";
     } else if (currentData.status == "Submitted") {
       currentData.status = "Reviewed";
     }
 
-    const restData = data.filter((elem) => elem.ticketId != issue.ticketId);
+    const restData = data.filter((data) => data.ticketId != issue.ticketId);
 
-    // console.log({ currentData, restData });
+    console.log({ data });
     setData([currentData, ...restData]);
   };
 
   return (
     <div
-      className="shadow-md rounded-md cursor-pointer bg-slate-100 p-4"
-      onClick={handleClick}
-    >
+      className="shadow-md rounded-md cursor-pointer bg-slate-100 p-4">
       <div>
         <img
           src={issue.userImg}
@@ -36,31 +36,30 @@ const Card = ({ issue, data, setData }) => {
       <div className="flex justify-between my-2">
         <h2 className="font-bold text-[26px]">{issue.subject}</h2>
         <div>
-          <span
-            className={`font-semibold py-1 px-2 shadow rounded mr-2 ${
-              issue.priority == "High"
-                ? "text-red-500 bg-red-100"
-                : issue.priority == "Medium"
-                ? "text-yellow-500  bg-yellow-100"
-                : "text-green-500 bg-green-100"
+          {/* <span
+            className={`font-semibold py-1 px-2 shadow rounded mr-2
+            ${ issue.priority == "High" ? abc : issue.priority == "Medium" ? "avc" : "abc"
             }`}
           >
             {issue.priority}
+          </span> */}
+          <span className={`font-semibold py-1 px-2 rounded ${issue.priority == 'High' ? 'bg-red-400' : issue.priority == 'Medium' ? 'bg-amber-400' : 'bg-teal-600'}`}>
+            {issue.priority}
           </span>
           <span
-            className={`font-semibold py-1 px-2 shadow rounded mr-2 ${
-              issue.status == "Pending"
-                ? "text-red-500 bg-red-100"
-                : issue.status == "Submitted"
+            className={`font-semibold py-1 px-2 shadow rounded mr-2 ${issue.status == "Pending"
+              ? "text-red-500 bg-red-100"
+              : issue.status == "Submitted"
                 ? "text-yellow-500  bg-yellow-100"
                 : "text-green-500 bg-green-100"
-            }`}
+              }`}
           >
             {issue.status}
           </span>
         </div>
       </div>
       <p className="text-[17px] text-slate-700">{issue.description}</p>
+      <button onClick={() => handleClick()} className="bg-amber-300 p-2 rounded-md mt-3"> Click </button>
     </div>
   );
 };

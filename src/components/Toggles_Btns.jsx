@@ -9,9 +9,7 @@ const Toggles_Btns = ({ toggleStatus, setToggleStatus }) => {
         {btns.map((btn, ind) => {
           return (
             <button
-              key={ind}
-              className={` ${ind == 0 && "rounded-l-md"} 
-              ${ind == btns.length - 1 && "rounded-r-md"}
+              key={ind}  className={` ${ind == 0 && "rounded-l-md"} ${ind == btns.length - 1 && "rounded-r-md"}
               toggle-btn
                 ${toggleStatus == btn && "!bg-purple-500 !text-white"}
               `}

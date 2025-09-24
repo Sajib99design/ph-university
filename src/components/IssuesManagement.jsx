@@ -6,21 +6,26 @@ import Card from "./Card";
 
 const IssuesManagement = ({ fetchPromise }) => {
   const [toggleStatus, setToggleStatus] = useState("All");
+
+  // console.log(toggleStatus);
+
   const initialData = use(fetchPromise);
   const [data, setData] = useState(initialData);
 
-  const filteredData =
-    toggleStatus == "All"
-      ? data
-      : data.filter((element) => element.status == toggleStatus);
+  const filteredData = toggleStatus == 'All' ? data : data.filter(data => data.status == toggleStatus);
+
+  // console.log(data);
+
+  // const filteredData =
+  //   toggleStatus == "All" ? data : data.filter((element) => element.status == toggleStatus);
 
   // console.log({ toggleStatus, data });
-  console.log(toggleStatus, filteredData);
+  // console.log(data, filteredData);
   return (
     <div>
       {/* Box */}
 
-      <CountBox data={data}/>
+      <CountBox data={data} />
 
       {/* Toggle buttons */}
       <Toggles_Btns
@@ -36,12 +41,10 @@ const IssuesManagement = ({ fetchPromise }) => {
           </h2>
         ) : (
           <div className="grid grid-cols-3 gap-[12px] mb-6">
-            {filteredData.map((issue, ind) => {
-              // console.log(issue);
-              return (
-                <Card key={ind} issue={issue} data={data} setData={setData} />
-              );
-            })}
+            {/* {filteredData.map((issue, ind) =>    <Card key={ind} issue={issue} data={data} setData={setData} />)} */}
+          {
+            filteredData.map((issue, index) => <Card key={index} issue={issue} data={data} setData={setData}>  </Card> )
+          }
           </div>
         )}
       </Container>
